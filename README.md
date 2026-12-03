@@ -1,11 +1,4 @@
-# 🏎️ F1 Machine Learning Project
-\<p align="center">   \<img src="assets/f1-banner.png" alt="F1 Machine Learning Project Banner" width="100%"> \</p>
-
-\<p align="center">   \*\*PREDICT · ANALYZE · OPTIMIZE\*\* \</p>
-
-\<p align="center">   A Supervised Machine Learning project exploring Formula 1 racing data. \</p>
-
----
+<img width="2172" height="724" alt="image" src="https://github.com/user-attachments/assets/01e5087f-3e25-4007-9e16-a2d7a38fc9d7" />
 
 ## 🏁 About the Project
 
