@@ -1,5 +1,4 @@
 # 🏎️ F1 Machine Learning Project
-
 \<p align="center">   \<img src="assets/f1-banner.png" alt="F1 Machine Learning Project Banner" width="100%"> \</p>
 
 \<p align="center">   \*\*PREDICT · ANALYZE · OPTIMIZE\*\* \</p>
