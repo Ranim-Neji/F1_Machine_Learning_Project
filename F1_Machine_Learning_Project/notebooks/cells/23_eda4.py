@@ -1,0 +1,28 @@
+corr = df[NUMERIC_FEATURES].corr()
+plt.figure(figsize=(13, 11))
+mask = np.triu(np.ones_like(corr, dtype=bool))
+sns.heatmap(corr, mask=mask, annot=False, cmap="vlag", center=0,
+            square=True, linewidths=0.3)
+plt.title("Carte de chaleur des corrélations — variables numériques")
+plt.tight_layout(); plt.savefig(FIG_DIR / "eda_corr.png", bbox_inches="tight"); plt.show()
+
+# strongest correlations with the target (point-biserial style)
+target_corr = df[NUMERIC_FEATURES].corrwith(df["podium"]).sort_values()
+plt.figure(figsize=(8, 6))
+sns.barplot(x=target_corr.values, y=target_corr.index)
+plt.title("Corrélation de chaque variable numérique avec le podium (point-bisériale)")
+plt.xlabel("corrélation avec le podium")
+plt.tight_layout(); plt.savefig(FIG_DIR / "eda_target_corr.png", bbox_inches="tight"); plt.show()
+print(target_corr.round(3).to_string())
+
+# podium rate across bins of two engineered features
+fig, axes = plt.subplots(1, 2, figsize=(13, 4))
+df["drv_podium_rate_bin"] = pd.qcut(df["drv_podium_rate"], 5, duplicates="drop")
+sns.barplot(data=df, x="drv_podium_rate_bin", y="podium", ax=axes[0], errorbar=None)
+axes[0].set_title("Taux de podium vs taux de podium historique du pilote")
+axes[0].set_xlabel("quintile du taux de podium historique du pilote"); axes[0].set_ylabel("taux de podium")
+df["con_points_avg_bin"] = pd.qcut(df["con_points_avg"], 5, duplicates="drop")
+sns.barplot(data=df, x="con_points_avg_bin", y="podium", ax=axes[1], errorbar=None)
+axes[1].set_title("Taux de podium vs points moyens du constructeur (historique)")
+axes[1].set_xlabel("quintile des points par course du constructeur"); axes[1].set_ylabel("taux de podium")
+plt.tight_layout(); plt.savefig(FIG_DIR / "eda_hist_features.png", bbox_inches="tight"); plt.show()

@@ -1,0 +1,11 @@
+## 3.2 Création des variables explicatives
+
+Toutes les variables historiques sont calculées avec des statistiques **expandantes** (`groupby(...).expanding().sum()` puis décalées) de sorte que chaque course n'utilise **que des courses strictement antérieures** — jamais la course courante ni une course future. Les fonctionnalités session/qualification (`quali_pos`, `q1_s`, `q2_s`, `q3_s`, `quali_gap_pole`, `grid_quali_diff`, `quali_reached_q3`) proviennent de `qualifying.csv`, connu **avant** la course.
+
+Les variables par pilote : `drv_races_before`, `drv_points_before`, `drv_podiums_before`, `drv_wins_before`, `drv_dnf_before`, `drv_avg_finish`, `drv_podium_rate`, `drv_win_rate`, `drv_dnf_rate`, `drv_points_avg`, `drv_form5`, `drv_circ_races_before`, `drv_circ_podiums`, `drv_circ_wins`, `drv_season_gp_points`, `drv_season_races`, `driver_prev_season_pos`.
+
+Les variables par constructeur sont calculées sur un jeu **au niveau course-constructeur** : pour chaque course, les résultats des deux voitures du constructeur sont d'abord agrégés (`con_points_race = somme des points des deux voitures`, `con_podiums_race = nombre de voitures dans le top 3`, etc.), les statistiques expandantes sont ensuite calculées **course par course** — ce qui garantit qu'une voiture ne peut jamais « voir » le résultat de sa coéquipière dans la même course — et enfin fusionnées dans le jeu pilote. Variables : `con_races_before`, `con_points_before`, `con_podiums_before`, `con_wins_before`, `con_dnf_before`, `con_avg_finish`, `con_podium_rate` (part des courses d'équipe antérieures avec ≥1 voiture sur le podium), `con_win_rate`, `con_dnf_rate`, `con_points_avg`, `con_form5`, `con_circ_wins`, `con_season_gp_points`, `constructor_prev_season_pos`.
+
+`driver_prev_season_pos` / `constructor_prev_season_pos` reprennent la **position finale officielle au championnat** de la saison précédente, lue directement dans `driver_standings.csv` / `constructor_standings.csv` à la dernière course de chaque saison puis reportée à l'année suivante — sans recalcul à partir des points. `drv_season_gp_points` / `con_season_gp_points` ne comptent que les points des **Grands Prix** (les points de sprint de `sprint_results.csv` sont explicitement exclus et documentés).
+
+**Total : 41 variables numériques + 3 catégorielles (`driverId`, `constructorId`, `circuitId`).**

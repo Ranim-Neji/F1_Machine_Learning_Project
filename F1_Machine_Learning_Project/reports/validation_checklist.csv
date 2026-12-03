@@ -1,0 +1,19 @@
+requirement,status,detail
+Seasons 2010-2024 covered,PASS,2010-2024
+>=15 explanatory vars before encoding,PASS,41 numeric + 3 categorical
+Target binary podium,PASS,
+One row per driver-race,PASS,
+Chronological split,PASS,
+No current-race outcome in features,PASS,[]
+Imputation/scaling/encoding inside pipelines fit on train only,PASS,
+All three models trained,PASS,"Logistic Regression, Decision Tree, Random Forest"
+Metrics computed on untouched 2024 test,PASS,
+Raw data preserved unchanged,PASS,14 raw CSVs
+Processed data saved separately,PASS,
+Figures generated,PASS,12 PNGs
+Constructor features identical for teammates (Issue 1),PASS,0 inconsistent groups
+Prev-season pos = official final standings (Issue 2),PASS,21/21 drivers match
+"Season points are GP-only, sprint excluded (Issue 2b)",PASS,
+"con_podium_rate bounded [0,1] (Issue 3)",PASS,"range [0.000,1.000]"
+Raw audit treats '\N' as missing (Issue 3),PASS,results.position missing=10953
+Model selected by validation F1 only (Issue 4),PASS,"selected=Random Forest, val_f1={'Logistic Regression': 0.6094, 'Decision Tree': 0.6195, 'Random Forest': 0.6646}"
